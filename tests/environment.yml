@@ -20,8 +20,9 @@ dependencies:
   - mock
   - numexpr
   - numpy
-  - openfast<5.0
-  - openfast-io<5.0
+  - openfast>=5.0
+  - openfast-io>=5.0
+  - openmdao<3.46 # With WISDEM <=4.3
   - openpyxl
   - pandas
   - paramiko

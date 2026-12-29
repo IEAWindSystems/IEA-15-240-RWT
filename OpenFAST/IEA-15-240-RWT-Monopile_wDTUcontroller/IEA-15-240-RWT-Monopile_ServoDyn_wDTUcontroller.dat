@@ -6,6 +6,15 @@ False                  Echo        - Echo input data to <RootName>.ech (flag)
 ---------------------- PITCH CONTROL -------------------------------------------
 5                      PCMode      - Pitch control mode {0: none, 3: user-defined from routine PitchCntrl, 4: user-defined from Simulink/Labview, 5: user-defined from Bladed-style DLL} (switch)
 0.0                    TPCOn       - Time to enable active pitch control (s) [unused when PCMode=0]
+0.0                    PitNeut(1)  - Blade 1 neutral pitch position--pitch spring moment is zero at this pitch (degrees) [used only when PitchDOF=True in ElastoDyn]
+0.0                    PitNeut(2)  - Blade 2 neutral pitch position--pitch spring moment is zero at this pitch (degrees) [used only when PitchDOF=True in ElastoDyn]
+0.0                    PitNeut(3)  - Blade 3 neutral pitch position--pitch spring moment is zero at this pitch (degrees) [used only when PitchDOF=True in ElastoDyn] [unused for 2 blades]
+0.0                    PitSpr(1)   - Blade 1 pitch spring constant (N-m/rad) [used only when PitchDOF=True in ElastoDyn]
+0.0                    PitSpr(2)   - Blade 2 pitch spring constant (N-m/rad) [used only when PitchDOF=True in ElastoDyn]
+0.0                    PitSpr(3)   - Blade 3 pitch spring constant (N-m/rad) [used only when PitchDOF=True in ElastoDyn] [unused for 2 blades]
+0.0                    PitDamp(1)  - Blade 1 pitch damping constant (N-m/(rad/s)) [used only when PitchDOF=True in ElastoDyn]
+0.0                    PitDamp(2)  - Blade 2 pitch damping constant (N-m/(rad/s)) [used only when PitchDOF=True in ElastoDyn]
+0.0                    PitDamp(3)  - Blade 3 pitch damping constant (N-m/(rad/s)) [used only when PitchDOF=True in ElastoDyn] [unused for 2 blades]
 9999.9                 TPitManS(1) - Time to start override pitch maneuver for blade 1 and end standard pitch control (s)
 9999.9                 TPitManS(2) - Time to start override pitch maneuver for blade 2 and end standard pitch control (s)
 9999.9                 TPitManS(3) - Time to start override pitch maneuver for blade 3 and end standard pitch control (s) [unused for 2 blades]
