@@ -12,13 +12,17 @@ True             SttcSolve   - Solve dynamics about static equilibrium point
 1.000000               JDampings   - Damping Ratios for each retained mode (% of critical) If Nmodes>0, list Nmodes structural damping ratios for each retained mode (% of critical), or a single damping ratio to be applied to all retained modes. (last entered value will be used for all remaining modes).
 0                      GuyanDampMod - Guyan damping {0=none, 1=Rayleigh Damping, 2=user specified 6x6 matrix}.
 0.0       , 0.0        RayleighDamp - Mass and stiffness proportional damping  coefficients (Rayleigh Damping) [only if GuyanDampMod=1].
-6                      GuyanDampSize - Guyan damping matrix (6x6) [only if GuyanDampMod=2].
+6                      GuyanDampSize - Guyan damping matrix size (6nTP-by-6nTP if fixed bottom or 6(nTP-1)-by-6(nTP-1) if floating) [only if GuyanDampMod=2].
            0.0            0.0            0.0            0.0            0.0            0.0
            0.0            0.0            0.0            0.0            0.0            0.0
            0.0            0.0            0.0            0.0            0.0            0.0
            0.0            0.0            0.0            0.0            0.0            0.0
            0.0            0.0            0.0            0.0            0.0            0.0
            0.0            0.0            0.0            0.0            0.0            0.0
+------- INITIAL RIGID-BODY POSITION [used only for floating structure with more than one transition pieces] -------
+RBSurge    RBSway     RBHeave    RBRoll     RBPitch    RBYaw
+  (m)        (m)        (m)      (deg)      (deg)      (deg)
+  0.0        0.0        0.0       0.0        0.0        0.0
 ---- STRUCTURE JOINTS: joints connect structure members (~Hydrodyn Input File) --------
              19   NJoints     - Number of joints (-)
   JointID    JointXss    JointYss    JointZss    JointType   JointDirX   JointDirY   JointDirZ  JointStiff      ![Coordinates of Member joints in SS-Coordinate System][JointType={1:cantilever, 2:universal joint, 3:revolute joint, 4:spherical joint}]
@@ -49,9 +53,9 @@ True             SttcSolve   - Solve dynamics about static equilibrium point
      1           1           1           1           1           1           1         ""
 ------- INTERFACE JOINTS: 1/0 for Locked (to the TP)/Free DOF @each Interface Joint (only Locked-to-TP implemented thus far (=rigid TP)) ---------
              1   NInterf     - Number of interface joints locked to the Transition Piece (TP):  be sure to remove all rigid motion dofs
-IJointID   ItfTDXss    ItfTDYss    ItfTDZss    ItfRDXss    ItfRDYss    ItfRDZss     [Global Coordinate System]
-  (-)       (flag)      (flag)      (flag)      (flag)      (flag)      (flag)
-  19           1           1           1           1           1           1
+IJointID     TPID   ItfTDXss    ItfTDYss    ItfTDZss    ItfRDXss    ItfRDYss    ItfRDZss     [Global Coordinate System]
+  (-)      (-)       (flag)      (flag)      (flag)      (flag)      (flag)      (flag)
+  19        1           1           1           1           1           1           1
 ----------------------------------- MEMBERS --------------------------------------
              18   NMembers    - Number of frame members
  MemberID    MJointID1   MJointID2  MPropSetID1 MPropSetID2    MType      MSpin/COSMID   ![MType={1c:beam circ., 1r:beam rect., 2:cable, 3:rigid, 4:beam arb., 5:spring}. COMSID={-1:none}]
@@ -75,7 +79,7 @@ IJointID   ItfTDXss    ItfTDYss    ItfTDZss    ItfRDXss    ItfRDYss    ItfRDZss 
     17          17          18           8           9           1c            0
     18          18          19           9           9           1c            0
 ------------------ CIRCULAR BEAM CROSS-SECTION PROPERTIES -----------------------------
-             9   NPropSets   - Number of structurally unique cross-sections
+             9   NPropSetsCyl - Number of structurally unique circular cross-sections (if 0 the following table is ignored)
 PropSetID     YoungE          ShearG          MatDens          XsecD           XsecT
   (-)         (N/m2)          (N/m2)          (kg/m3)           (m)             (m)
    1        2.00000e+11       79.3e9          7800.0           10.0             0.055341
@@ -88,17 +92,17 @@ PropSetID     YoungE          ShearG          MatDens          XsecD           X
    8        2.00000e+11       79.3e9          7800.0           10.0             0.042242
    9        2.00000e+11       79.3e9          7800.0           10.0             0.041058
 ----------------- RECTANGULAR BEAM CROSS-SECTION PROPERTIES ---------------------------
-             0   NPropSets   - Number of structurally unique cross-sections (if 0 the following table is ignored)
-PropSetID     YoungE          ShearG          MatDens          XsecA          XsecB           XsecT
+             0   NPropSetsRec - Number of structurally unique rectangular cross-sections (if 0 the following table is ignored)
+PropSetID     YoungE          ShearG          MatDens          XsecSa         XsecSb          XsecT
   (-)         (N/m2)          (N/m2)          (kg/m3)           (m)            (m)             (m)
 ----------------- ARBITRARY BEAM CROSS-SECTION PROPERTIES -----------------------------
              0   NXPropSets  - Number of structurally unique non-circular x-sections (if 0 the following table is ignored)
- PropSetID    YoungE      ShearG2     MatDens      XsecA      XsecAsx     XsecAsy     XsecJxx     XsecJyy     XsecJ0
-    (-)       (N/m2)      (N/m2)      (kg/m3)      (m2)        (m2)        (m2)        (m4)        (m4)        (m4)
+ PropSetID    YoungE      ShearG      MatDens      XsecA      XsecAsx     XsecAsy     XsecJxx     XsecJyy     XsecJ0      XsecJt
+    (-)       (N/m2)      (N/m2)      (kg/m3)      (m2)        (m2)        (m2)        (m4)        (m4)        (m4)        (m4)
 -------------------------- CABLE PROPERTIES  -------------------------------------
 0                      NCablePropSets - Number of cable cable properties
- PropSetID      EA        MatDens       T0
-    (-)         (N)       (kg/m)        (N)
+ PropSetID      EA        MatDens       T0      CtrlChannel
+    (-)         (N)       (kg/m)        (N)          (-)
 ----------------------- RIGID LINK PROPERTIES ------------------------------------
 0                      NRigidPropSets - Number of rigid link properties
  PropSetID    MatDens

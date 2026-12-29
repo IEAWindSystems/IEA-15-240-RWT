@@ -1,6 +1,6 @@
 # IEA Wind 15-MW RWT: OpenFAST Model
 
-The OpenFAST (v2.6+) input files are found in the common directories:
+The OpenFAST (v5.0.1) input files are found in the common directories:
 
  * `IEA-15-240-RWT` : Core turbine description files for InflowWind, AeroDyn, BeamDyn, and ElastoDyn (blade) that are common to all configurations.
  * `IEA-15-240-RWT-Monopile` : Inputs for the fixed-bottom monopile variant with ROSCO controller for ElastoDyn, HydroDyn, SubDyn, and ServoDyn.
